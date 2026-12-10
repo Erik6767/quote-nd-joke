@@ -17,7 +17,7 @@ const toastEl = document.getElementById("toast");
 let allQuotes = [];
 let currentQuote = null;
 
-// Загружаем все цитаты для фильтрации по автору
+
 async function loadAllQuotes() {
   try {
     const res = await fetch(API_ALL_URL);
@@ -30,17 +30,17 @@ async function loadAllQuotes() {
   }
 }
 
-// Получить избранное из localStorage
+
 function getFavorites() {
   return JSON.parse(localStorage.getItem("favoriteQuotes") || "[]");
 }
 
-// Сохранить избранное в localStorage
+
 function saveFavorites(list) {
   localStorage.setItem("favoriteQuotes", JSON.stringify(list));
 }
 
-// Обновить состояние иконки сердечка
+
 function updateFavButtonState() {
   if (!currentQuote) return;
   const favorites = getFavorites();
@@ -49,7 +49,7 @@ function updateFavButtonState() {
   favBtn.title = isSaved ? "Убрать из избранного" : "Добавить в избранное";
 }
 
-// Отобразить цитату на карточке
+
 function renderQuote(quoteObj) {
   currentQuote = quoteObj;
   textEl.textContent = quoteObj.quote;
@@ -61,7 +61,7 @@ function renderQuote(quoteObj) {
   updateFavButtonState();
 }
 
-// Случайная цитата (общий режим)
+
 async function getRandomQuote() {
   authorEl.classList.remove("is-filtered");
 
@@ -77,7 +77,7 @@ async function getRandomQuote() {
   }
 }
 
-// Цитаты выбранного автора
+
 function showNextAuthorQuote(authorName) {
   const authorQuotes = allQuotes.filter((q) => q.author === authorName);
 
@@ -93,7 +93,7 @@ function showNextAuthorQuote(authorName) {
   renderQuote(nextQuote);
 }
 
-// Всплывающее уведомление
+
 function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.add("show");
@@ -101,7 +101,7 @@ function showToast(message) {
   toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 2000);
 }
 
-// Копирование текста в буфер
+
 async function copyText(quote, author) {
   const formatted = `"${quote}" — ${author}`;
   try {
@@ -112,7 +112,6 @@ async function copyText(quote, author) {
   }
 }
 
-// Отрисовка списка избранных цитат в модальном окне
 function renderFavoritesList() {
   const favorites = getFavorites();
   favListEl.innerHTML = "";
@@ -151,12 +150,9 @@ function renderFavoritesList() {
   });
 }
 
-// --- События ---
 
-// 1. Новая случайная цитата (сброс фильтра по автору)
 newQuoteBtn.addEventListener("click", getRandomQuote);
 
-// 2. Клик по автору — следующая цитата этого автора
 authorEl.addEventListener("click", () => {
   const authorName = authorEl.textContent.trim();
   if (!authorName) return;
@@ -164,13 +160,12 @@ authorEl.addEventListener("click", () => {
   showNextAuthorQuote(authorName);
 });
 
-// 3. Копировать текущую цитату
 copyBtn.addEventListener("click", () => {
   if (!currentQuote) return;
   copyText(currentQuote.quote, currentQuote.author);
 });
 
-// 4. Добавить / удалить текущую цитату из избранного
+
 favBtn.addEventListener("click", () => {
   if (!currentQuote) return;
   const favorites = getFavorites();
@@ -189,7 +184,6 @@ favBtn.addEventListener("click", () => {
   updateFavButtonState();
 });
 
-// 5. Открытие и закрытие модального окна избранного
 openFavBtn.addEventListener("click", () => {
   renderFavoritesList();
   favModal.classList.add("is-open");
@@ -205,6 +199,5 @@ favModal.addEventListener("click", (e) => {
   }
 });
 
-// Запуск при загрузке страницы
 loadAllQuotes();
 getRandomQuote();
