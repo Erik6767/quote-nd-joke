@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Machine</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="free-icon-dice-1626822.png" type="image/x-icon">
+</head>
+<body>
+  <main class="card" id="quote-box">
+    <!-- Верхняя панель: Избранное и Копирование -->
+    <div class="card__header">
+      <button id="open-favorites" class="icon-btn icon-btn--sm" title="Открыть избранные цитаты" aria-label="Избранные цитаты">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </button>
+
+      <div class="card__actions">
+        <button id="fav-btn" class="icon-btn icon-btn--sm" title="Добавить в избранное" aria-label="Добавить в избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+
+        <button id="copy-btn" class="icon-btn icon-btn--sm" title="Скопировать цитату" aria-label="Скопировать цитату">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Текст цитаты -->
+    <div class="card__text" id="text">Загрузка...</div>
+
+    <hr class="card__line" />
+
+    <!-- Нижняя панель -->
+    <div class="card__footer">
+      <a id="tweet-quote" class="icon-btn" target="_blank" rel="noopener noreferrer" title="Поделиться в X / Twitter" aria-label="Твитнуть цитату">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+
+      <button type="button" class="card__author" id="author" title="Нажмите, чтобы увидеть цитаты этого автора"></button>
+
+      <button id="new-quote" class="icon-btn" title="Новая случайная цитата" aria-label="Новая цитата">
+         <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="6" fill="currentColor"/>
+          <g fill="#0b0508">
+            <circle cx="10" cy="10" r="3"/>
+            <circle cx="26" cy="10" r="3"/>
+            <circle cx="18" cy="18" r="3"/>
+            <circle cx="10" cy="26" r="3"/>
+            <circle cx="26" cy="26" r="3"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Модальное окно со списком избранных цитат -->
+  <div class="modal" id="favorites-modal" aria-hidden="true">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2>Избранные цитаты</h2>
+        <button id="close-favorites" class="icon-btn icon-btn--sm" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body" id="favorites-list"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
