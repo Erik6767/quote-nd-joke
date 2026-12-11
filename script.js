@@ -56,7 +56,7 @@ function renderQuote(quoteObj) {
   authorEl.textContent = quoteObj.author;
 
   const tweetText = `"${quoteObj.quote}" — ${quoteObj.author}`;
-  tweetLink.href = `https://twitter.com{encodeURIComponent(tweetText)}`;
+ tweetLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
 
   updateFavButtonState();
 }
